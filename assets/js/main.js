@@ -4,7 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // Selectors
     const navbar = document.querySelector('.navbar');
     const hamburger = document.querySelector('.hamburger');
@@ -12,24 +12,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinksItems = document.querySelectorAll('.nav-links li a');
     const cartBtns = document.querySelectorAll('.add-to-cart');
     const cartBadge = document.querySelector('.badge');
-    
+
     // =========================================
-    // 1. Sticky Navigation
+    // 1. Sticky Navigation with Smooth Transition
     // =========================================
+    let lastScroll = 0;
+
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 50) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
+
+        lastScroll = currentScroll;
     });
 
     // =========================================
-    // 2. Mobile Menu Toggle
+    // 2. Mobile Menu Toggle with Animation
     // =========================================
     hamburger.addEventListener('click', () => {
         hamburger.classList.toggle('active');
         navLinks.classList.toggle('mobile-active');
+
+        // Prevent body scroll when menu is open
+        document.body.style.overflow = navLinks.classList.contains('mobile-active') ? 'hidden' : '';
     });
 
     // Close mobile menu when a link is clicked
@@ -37,45 +46,67 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', () => {
             hamburger.classList.remove('active');
             navLinks.classList.remove('mobile-active');
+            document.body.style.overflow = '';
         });
     });
 
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('mobile-active');
+            document.body.style.overflow = '';
+        }
+    });
+
     // =========================================
-    // 3. Scroll Reveal Animation
+    // 3. Enhanced Scroll Reveal Animation with Stagger
     // =========================================
     const revealElements = document.querySelectorAll('.reveal');
 
     const revealOnScroll = () => {
         const windowHeight = window.innerHeight;
-        const elementVisible = 150;
+        const elementVisible = 100;
 
-        revealElements.forEach((reveal) => {
+        revealElements.forEach((reveal, index) => {
             const elementTop = reveal.getBoundingClientRect().top;
+
             if (elementTop < windowHeight - elementVisible) {
-                reveal.classList.add('active');
+                // Add staggered delay for elements in the same section
+                setTimeout(() => {
+                    reveal.classList.add('active');
+                }, index * 50); // 50ms delay between each element
             }
         });
     };
 
     window.addEventListener('scroll', revealOnScroll);
     // Trigger once on load
-    revealOnScroll();
+    setTimeout(revealOnScroll, 100);
 
     // =========================================
-    // 4. Simple Cart Interaction
+    // 4. Cart Interaction with Badge Animation
     // =========================================
     let cartCount = 0;
 
     cartBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+
             // Visual feedback
             const originalText = this.innerText;
             this.innerText = 'Added!';
             this.style.backgroundColor = '#333';
-            
-            // Increment counter
+
+            // Increment counter with animation
             cartCount++;
             cartBadge.innerText = cartCount;
+
+            // Add pulse animation to badge
+            cartBadge.classList.add('pulse');
+            setTimeout(() => {
+                cartBadge.classList.remove('pulse');
+            }, 600);
 
             // Reset button after 1.5s
             setTimeout(() => {
@@ -90,18 +121,120 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+
+            // Skip if it's just "#"
+            if (href === '#') {
+                e.preventDefault();
+                return;
+            }
+
+            const target = document.querySelector(href);
             if (target) {
+                e.preventDefault();
+
                 // Account for fixed header height
                 const headerOffset = 80;
                 const elementPosition = target.getBoundingClientRect().top;
                 const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-    
+
                 window.scrollTo({
                     top: offsetPosition,
                     behavior: "smooth"
                 });
+            }
+        });
+    });
+
+    // =========================================
+    // 6. Parallax Effect for Hero Background
+    // =========================================
+    const hero = document.querySelector('.hero');
+
+    if (hero) {
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxSpeed = 0.5;
+
+            if (scrolled < window.innerHeight) {
+                hero.style.backgroundPositionY = `${scrolled * parallaxSpeed}px`;
+            }
+        });
+    }
+
+    // =========================================
+    // 7. Form Validation with Animation
+    // =========================================
+    const forms = document.querySelectorAll('form');
+
+    forms.forEach(form => {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+
+            // Show loading state
+            submitBtn.innerText = 'Sending...';
+            submitBtn.disabled = true;
+
+            // Simulate form submission
+            setTimeout(() => {
+                submitBtn.innerText = '✓ Sent!';
+                submitBtn.style.backgroundColor = '#00C853';
+
+                // Reset form
+                this.reset();
+
+                // Reset button after 2s
+                setTimeout(() => {
+                    submitBtn.innerText = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.backgroundColor = '';
+                }, 2000);
+            }, 1500);
+        });
+    });
+
+    // =========================================
+    // 8. Lazy Loading Images (Performance)
+    // =========================================
+    const images = document.querySelectorAll('img[data-src]');
+
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.classList.add('loaded');
+                observer.unobserve(img);
+            }
+        });
+    });
+
+    images.forEach(img => imageObserver.observe(img));
+
+    // =========================================
+    // 9. Active Navigation Link on Scroll
+    // =========================================
+    const sections = document.querySelectorAll('section[id]');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+
+            if (pageYOffset >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinksItems.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
             }
         });
     });
