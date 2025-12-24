@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Luxe - Modern Minimalist Ecommerce Store">
+    <title>Luxe | Modern Minimalist Ecommerce</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Font Awesome for Icons (using CDN for demo purposes) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">LUXE.</a>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Collections</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="#" class="cart-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge">0</span>
+                </a>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="subtitle">Spring Collection 2025</span>
+                <h1>Redefine Your <br>Everyday Style</h1>
+                <p>Discover our range of sustainable, premium essentials designed for the modern minimalist.
+                    Uncompromising quality for the contemporary wardrobe.</p>
+                <div class="hero-btns">
+                    <a href="#features" class="btn btn-primary">Shop Now</a>
+                    <a href="#about" class="btn btn-outline-white">View Lookbook</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+        <div class="container about-grid">
+            <div class="about-img reveal">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop"
+                    alt="Our Studio">
+            </div>
+            <div class="about-text reveal">
+                <div class="section-header">
+                    <span class="tagline">Our Story</span>
+                    <h2>Designed for Longevity</h2>
+                </div>
+                <p>At Luxe, we believe in quality over quantity. Our journey began with a simple idea: create clothing
+                    that lasts a lifetime, both in style and durability.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Sustainable</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10k+</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+                <a href="#contact" class="btn btn-outline">Read More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Collections Section -->
+    <section id="features" class="features section-padding bg-light">
+        <div class="container">
+            <div class="section-top reveal">
+                <div class="section-header">
+                    <span class="tagline">Explore</span>
+                    <h2>Featured Collections</h2>
+                </div>
+                <div class="slider-nav">
+                    <button class="prev-btn"><i class="fa-solid fa-arrow-left"></i></button>
+                    <button class="next-btn"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card reveal">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1936&auto=format&fit=crop"
+                            alt="Linen Jacket">
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h4>Linen Blend Jacket</h4>
+                        <p class="price">$120.00</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card reveal">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=1964&auto=format&fit=crop"
+                            alt="Classic Tee">
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h4>Essential Cotton Tee</h4>
+                        <p class="price">$45.00</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card reveal">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1620799140408-ed5341cd2431?q=80&w=2072&auto=format&fit=crop"
+                            alt="Slim Trousers">
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                    <div class="product-info">
+                        <h4>Slim Fit Trousers</h4>
+                        <p class="price">$95.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Value Props Section -->
+    <section id="services" class="services section-padding">
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-item reveal">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3>Free Shipping</h3>
+                    <p>On all orders over $200 worldwide.</p>
+                </div>
+                <div class="service-item reveal">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-arrow-rotate-left"></i>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>30-day return policy for your peace of mind.</p>
+                </div>
+                <div class="service-item reveal">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>Secure Payment</h3>
+                    <p>100% secure payment processing.</p>
+                </div>
+                <div class="service-item reveal">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Dedicated support anytime you need.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section-padding bg-dark text-white">
+        <div class="container contact-container">
+            <div class="contact-info reveal">
+                <h2>Join Our Newsletter</h2>
+                <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+
+                <div class="contact-details">
+                    <div class="detail">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>hello@luxestore.com</span>
+                    </div>
+                    <div class="detail">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>123 Fashion Blvd, New York, NY</span>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form reveal">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <h2>LUXE.</h2>
+                <p>&copy; 2024 Luxe Ecommerce. All rights reserved.</p>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
