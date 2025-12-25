@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login or Sign up to Luxe">
+    <title>Luxe | Authentication</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation (Simplified for Auth) -->
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">LUXE.</a>
+
+            <div class="nav-icons">
+                <a href="index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Section -->
+    <section class="auth-section">
+        <div class="container auth-container">
+            <div class="auth-card">
+
+                <!-- Login View -->
+                <div id="login-view" class="auth-view active">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Enter your credentials to access your account</p>
+                    </div>
+
+                    <form id="login-form" class="auth-form" novalidate>
+                        <div class="auth-alert" id="login-alert">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span class="alert-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-email">Email or Username</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-user input-icon"></i>
+                                <input type="text" id="login-email" placeholder="Enter email or username" required>
+                            </div>
+                            <span class="error-msg">Please enter a valid email or username</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" id="login-password" placeholder="••••••••" required>
+                                <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-msg">Password is required</span>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="remember-me">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full btn-auth">
+                            <span class="btn-text">Sign In</span>
+                            <span class="btn-loader"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                        </button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Don't have an account? <button id="show-signup" class="btn-link">Sign up</button></p>
+                    </div>
+                </div>
+
+                <!-- Signup View -->
+                <div id="signup-view" class="auth-view">
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join us to get exclusive offers and updates</p>
+                    </div>
+
+                    <form id="signup-form" class="auth-form" novalidate>
+                        <div class="auth-alert" id="signup-alert">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span class="alert-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-user input-icon"></i>
+                                <input type="text" id="signup-name" placeholder="John Doe" required minlength="2">
+                            </div>
+                            <span class="error-msg">Please enter your full name</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-email">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-envelope input-icon"></i>
+                                <input type="email" id="signup-email" placeholder="name@example.com" required>
+                            </div>
+                            <span class="error-msg">Please enter a valid email</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" id="signup-password" placeholder="••••••••" required
+                                    minlength="6">
+                                <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar"><span></span></div>
+                                <span class="strength-text">Password strength</span>
+                            </div>
+                            <span class="error-msg">Must be at least 6 characters</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" id="signup-confirm-password" placeholder="••••••••" required>
+                            </div>
+                            <span class="error-msg">Passwords do not match</span>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="remember-me terms-check">
+                                <input type="checkbox" id="signup-terms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#" class="btn-link">Terms & Conditions</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full btn-auth">
+                            <span class="btn-text">Create Account</span>
+                            <span class="btn-loader"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                        </button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Already have an account? <button id="show-login" class="btn-link">Log in</button></p>
+                    </div>
+                </div>
+
+                <!-- Success View -->
+                <div id="success-view" class="auth-view">
+                    <div class="success-content">
+                        <div class="success-icon">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h2 id="success-title">Welcome Back!</h2>
+                        <p id="success-msg">You have successfully logged in.</p>
+                        <a href="index.html" class="btn btn-primary btn-full">Go to Dashboard</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom JS -->
+    <script src="assets/js/auth.js"></script>
+</body>
+
+</html>

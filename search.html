@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search Luxe Collection">
+    <title>Luxe | Search</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">LUXE.</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Collections</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="search.html" class="active"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="auth.html"><i class="fa-regular fa-user"></i></a>
+                <a href="#" class="cart-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Section -->
+    <section class="search-page section-padding">
+        <div class="container">
+
+            <!-- Search Header -->
+            <div class="search-header-container">
+                <h1 class="search-title">Find Your Style</h1>
+                <p class="search-subtitle">Search our premium collection of essentials.</p>
+
+                <div class="search-bar-wrapper">
+                    <input type="text" id="search-input" placeholder="Search for products (e.g. jacket, linen, tee)...">
+                    <button id="search-btn" class="btn btn-primary">
+                        <i class="fa-solid fa-magnifying-glass"></i> Search
+                    </button>
+                </div>
+
+                <!-- Filter Tags (Optional UX enhancement) -->
+                <div class="search-tags">
+                    <span>Popular:</span>
+                    <button class="tag-btn" data-term="Jacket">Jacket</button>
+                    <button class="tag-btn" data-term="Linen">Linen</button>
+                    <button class="tag-btn" data-term="Cotton">Cotton</button>
+                    <button class="tag-btn" data-term="Summer">Summer</button>
+                </div>
+            </div>
+
+            <!-- Search Results -->
+            <div class="search-results-container">
+                <div class="results-header">
+                    <span id="results-count">Showing all products</span>
+                </div>
+
+                <div id="products-grid" class="product-grid">
+                    <!-- Products will be injected here via JS -->
+                </div>
+
+                <!-- No Results State -->
+                <div id="no-results" class="no-results hidden">
+                    <div class="no-results-icon">
+                        <i class="fa-solid fa-magnifying-glass-minus"></i>
+                    </div>
+                    <h3>No results found</h3>
+                    <p>We couldn't find any products matching your search. Try different keywords or check spelling.</p>
+                    <button id="clear-search" class="btn btn-outline">Clear Search</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Luxe Ecommerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="assets/js/search.js"></script>
+</body>
+
+</html>
