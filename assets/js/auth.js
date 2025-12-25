@@ -304,6 +304,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const title = document.getElementById('success-title');
             const msg = document.getElementById('success-msg');
 
+            // Save Session (Simulated)
+            const userData = {
+                name: isLogin ? 'User' : (new FormData(form).get('name') || 'User'),
+                loggedIn: true
+            };
+            localStorage.setItem('luxe_user', JSON.stringify(userData));
+
             if (isLogin) {
                 title.innerText = 'Welcome Back!';
                 msg.innerText = 'You have successfully logged in.';

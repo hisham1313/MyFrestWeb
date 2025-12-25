@@ -14,65 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const tagBtns = document.querySelectorAll('.tag-btn');
     const clearBtn = document.getElementById('clear-search');
 
-    // Mock Data (Source of Truth)
-    const products = [
-        {
-            id: 1,
-            name: "Linen Blend Jacket",
-            price: 120.00,
-            category: "Jackets",
-            image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1936&auto=format&fit=crop"
-        },
-        {
-            id: 2,
-            name: "Essential Cotton Tee",
-            price: 45.00,
-            category: "Tops",
-            image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=1964&auto=format&fit=crop"
-        },
-        {
-            id: 3,
-            name: "Slim Fit Trousers",
-            price: 95.00,
-            category: "Bottoms",
-            image: "https://images.unsplash.com/photo-1620799140408-ed5341cd2431?q=80&w=2072&auto=format&fit=crop"
-        },
-        {
-            id: 4,
-            name: "Summer Oxford Shirt",
-            price: 85.00,
-            category: "Tops",
-            image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=1888&auto=format&fit=crop"
-        },
-        {
-            id: 5,
-            name: "Premium Denim Jeans",
-            price: 110.00,
-            category: "Bottoms",
-            image: "https://images.unsplash.com/photo-1542272617-08f08375810c?q=80&w=2070&auto=format&fit=crop"
-        },
-        {
-            id: 6,
-            name: "Wool Knit Sweater",
-            price: 135.00,
-            category: "Tops",
-            image: "https://images.unsplash.com/photo-1624835655700-1dce2a59a933?q=80&w=2070&auto=format&fit=crop"
-        },
-        {
-            id: 7,
-            name: "Classic Beige Coat",
-            price: 250.00,
-            category: "Outerwear",
-            image: "https://images.unsplash.com/photo-1544923246-77307dd654cb?q=80&w=1887&auto=format&fit=crop"
-        },
-        {
-            id: 8,
-            name: "Casual Leather Sneakers",
-            price: 160.00,
-            category: "Footwear",
-            image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=2012&auto=format&fit=crop"
-        }
-    ];
+    // Use shared data
+    const products = window.productsData || [];
 
     // =========================================
     // 1. Render Function
@@ -97,19 +40,29 @@ document.addEventListener('DOMContentLoaded', () => {
         // Create Cards
         items.forEach((product, index) => {
             const card = document.createElement('div');
-            card.className = 'product-card reveal active'; // 'active' to skip scroll animation reliance
-            card.style.animationDelay = `${index * 50}ms`; // Staggered fade in
+            card.className = 'product-card reveal active';
+            card.style.animationDelay = `${index * 50}ms`;
 
             card.innerHTML = `
                 <div class="product-img">
-                    <img src="${product.image}" alt="${product.name}">
-                    <button class="add-to-cart">Add to Cart</button>
+                    <a href="product.html?id=${product.id}">
+                        <img src="${product.image}" alt="${product.name}">
+                    </a>
+                    <button class="add-to-cart" data-id="${product.id}">Add to Cart</button>
                 </div>
                 <div class="product-info">
-                    <h4>${product.name}</h4>
+                    <h4><a href="product.html?id=${product.id}">${product.name}</a></h4>
                     <p class="price">$${product.price.toFixed(2)}</p>
                 </div>
             `;
+
+            // Add to Cart Listener
+            const btn = card.querySelector('.add-to-cart');
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation(); // prevent navigation if card has a listener
+                Cart.add(product);
+            });
 
             productsGrid.appendChild(card);
         });

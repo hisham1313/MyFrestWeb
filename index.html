@@ -38,7 +38,7 @@
             <div class="nav-icons">
                 <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i></a>
                 <a href="auth.html" aria-label="Login"><i class="fa-regular fa-user"></i></a>
-                <a href="#" class="cart-icon">
+                <a href="cart.html" class="cart-icon">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span class="badge">0</span>
                 </a>
@@ -50,6 +50,7 @@
             </div>
         </div>
     </nav>
+    <!-- (skipping middle content in replacement, target content must be precise... wait, I can just do two changes) -->
 
     <!-- Hero Section -->
     <header id="home" class="hero">
@@ -115,9 +116,11 @@
                 <!-- Product 1 -->
                 <div class="product-card reveal">
                     <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1936&auto=format&fit=crop"
-                            alt="Linen Jacket">
-                        <button class="add-to-cart">Add to Cart</button>
+                        <a href="product.html?id=1">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1936&auto=format&fit=crop"
+                                alt="Linen Jacket">
+                        </a>
+                        <button class="add-to-cart" data-id="1">Add to Cart</button>
                     </div>
                     <div class="product-info">
                         <h4>Linen Blend Jacket</h4>
@@ -128,9 +131,11 @@
                 <!-- Product 2 -->
                 <div class="product-card reveal">
                     <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=1964&auto=format&fit=crop"
-                            alt="Classic Tee">
-                        <button class="add-to-cart">Add to Cart</button>
+                        <a href="product.html?id=2">
+                            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=1964&auto=format&fit=crop"
+                                alt="Classic Tee">
+                        </a>
+                        <button class="add-to-cart" data-id="2">Add to Cart</button>
                     </div>
                     <div class="product-info">
                         <h4>Essential Cotton Tee</h4>
@@ -141,9 +146,11 @@
                 <!-- Product 3 -->
                 <div class="product-card reveal">
                     <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1620799140408-ed5341cd2431?q=80&w=2072&auto=format&fit=crop"
-                            alt="Slim Trousers">
-                        <button class="add-to-cart">Add to Cart</button>
+                        <a href="product.html?id=3">
+                            <img src="https://images.unsplash.com/photo-1620799140408-ed5341cd2431?q=80&w=2072&auto=format&fit=crop"
+                                alt="Slim Trousers">
+                        </a>
+                        <button class="add-to-cart" data-id="3">Add to Cart</button>
                     </div>
                     <div class="product-info">
                         <h4>Slim Fit Trousers</h4>
@@ -277,15 +284,26 @@
                 </div>
 
                 <!-- Newsletter -->
+                <!-- Contact & WhatsApp -->
                 <div class="footer-col">
-                    <h4>Stay Connected</h4>
-                    <p class="newsletter-text">Subscribe to get special offers and updates.</p>
-                    <form class="footer-newsletter">
-                        <input type="email" placeholder="Your email" required>
-                        <button type="submit" class="btn-subscribe">
-                            <i class="fa-solid fa-paper-plane"></i>
-                        </button>
-                    </form>
+                    <h4>Contact Us</h4>
+                    <p class="contact-text">Have questions? Chat with us directly.</p>
+
+                    <a href="https://wa.me/918281836947?text=Hi%20Luxe%20Team%2C%20I%20am%20interested%20in%20your%20products."
+                        class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Chat on WhatsApp
+                    </a>
+
+                    <div class="newsletter-mini">
+                        <p>Or subscribe for updates:</p>
+                        <form class="footer-newsletter">
+                            <input type="email" placeholder="Email address" required>
+                            <button type="submit" class="btn-subscribe">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
 
@@ -302,6 +320,8 @@
     </footer>
 
     <!-- Custom JS -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/cart-logic.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 

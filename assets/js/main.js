@@ -87,31 +87,60 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 4. Cart Interaction with Badge Animation
     // =========================================
-    let cartCount = 0;
+    // =========================================
+    // 4. Cart Interaction with Badge Animation
+    // =========================================
+
+    // Note: Global Cart logic (badge updates etc) is handled by cart-logic.js
+    // This listener purely handles the "Add to Cart" button interaction on the home page
 
     cartBtns.forEach(btn => {
         btn.addEventListener('click', function (e) {
             e.preventDefault();
+            e.stopPropagation();
 
-            // Visual feedback
+            const id = parseInt(this.getAttribute('data-id'));
+
+            // Try explicit window property first, then global variable if necessary
+            let data = window.productsData;
+            if (!data && typeof productsData !== 'undefined') {
+                data = productsData;
+            }
+
+            const product = data ? data.find(p => p.id === id) : null;
+
+            if (product) {
+                // Check auth before action to prevent "Added!" flash on redirect
+                if (!localStorage.getItem('luxe_user')) {
+                    const cartSystem = window.Cart || (typeof Cart !== 'undefined' ? Cart : null);
+                    if (cartSystem) cartSystem.add(product); // Triggers redirect
+                    return;
+                }
+
+                // Ensure Cart is available
+                const cartSystem = window.Cart || (typeof Cart !== 'undefined' ? Cart : null);
+                if (cartSystem) {
+                    cartSystem.add(product);
+                } else {
+                    console.error('Cart Logic not loaded');
+                    return;
+                }
+            } else {
+                console.warn('Product not found for ID:', id);
+                return;
+            }
+
+            // Visual feedback on button
             const originalText = this.innerText;
             this.innerText = 'Added!';
             this.style.backgroundColor = '#333';
-
-            // Increment counter with animation
-            cartCount++;
-            cartBadge.innerText = cartCount;
-
-            // Add pulse animation to badge
-            cartBadge.classList.add('pulse');
-            setTimeout(() => {
-                cartBadge.classList.remove('pulse');
-            }, 600);
+            this.style.color = '#fff';
 
             // Reset button after 1.5s
             setTimeout(() => {
                 this.innerText = originalText;
                 this.style.backgroundColor = '';
+                this.style.color = '';
             }, 1500);
         });
     });
